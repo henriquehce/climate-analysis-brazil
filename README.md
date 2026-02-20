@@ -1,87 +1,89 @@
-# 🌎 Climate Analysis of Brazil – INMET Data
+# 🌎 Climate Analysis & Machine Learning: Brazil (INMET)
 
-Comprehensive climate analysis of Brazil using historical meteorological data from INMET (National Institute of Meteorology).
+Análise climática abrangente e modelagem preditiva utilizando dados meteorológicos históricos do **INMET** (Instituto Nacional de Meteorologia). Este projeto combina Engenharia de Dados, Estatística e Machine Learning para entender as mudanças climáticas no Brasil.
 
 ---
 
-## 📌 Project Objective
+## 📌 Objetivos do Projeto
 
-This project aims to:
-
-- Analyze temperature evolution across Brazilian regions
-- Identify the hottest and coldest states
-- Detect extreme heat events (P95 methodology)
-- Study precipitation distribution
-- Perform statistical trend analysis
-- Build a simple 10-year temperature projection
-- Create spatial visualizations using choropleth maps
+Este projeto foi desenvolvido para:
+- **Analisar a evolução térmica**: Mapear o aquecimento das regiões brasileiras ao longo das décadas.
+- **Engenharia de Features**: Implementar *Time-Lags* e *Rolling Statistics* para séries temporais.
+- **Detecção de Anomalias**: Filtrar ruídos e falhas de sensores usando **Z-Score** e **IQR**.
+- **Modelagem Preditiva**: Treinar um regressor para estimar temperaturas futuras.
+- **Clusterização**: Agrupar estados por perfis climáticos (K-Means).
+- **Visualização Avançada**: Dashboards interativos e mapas coropléticos com GeoJSON.
 
 ---
 
 ## 📊 Dataset
 
-- Source: INMET (via Kaggle)
-- Period: 2000 – 2026
-- Stations: Nationwide coverage
-- Variables:
-  - Average temperature
-  - Maximum temperature
-  - Minimum temperature
-  - Precipitation
-  - Region and State information
+- **Fonte**: INMET (via KaggleHub)
+- **Abrangência**: Cobertura nacional (todas as estações automáticas).
+- **Variáveis Principais**:
+  - Temperatura (Média, Máxima, Mínima)
+  - Precipitação (Chuva Acumulada)
+  - Umidade e Velocidade do Vento
+  - Metadados das Estações (Latitude, Longitude, Estado)
 
 ---
 
-## 🧠 Methodology
+## 🧠 Metodologia e Pipeline
 
-1. Data cleaning and preprocessing  
-2. Time feature engineering (year, month, decade)  
-3. Aggregation by region and state  
-4. Extreme heat detection using 95th percentile  
-5. Linear regression for trend estimation  
-6. Spatial analysis using GeoJSON choropleth maps  
-7. 10-year projection using regression model  
-
----
-
-## 🔥 Key Findings
-
-- Statistically significant warming trend detected.
-- Increase in extreme heat events over time.
-- Regional temperature heterogeneity across Brazil.
-- Southern states show higher thermal amplitude.
-- Forecast model indicates continued warming in the next decade.
+1. **ETL & Data Cleaning**: 
+   - Merge automático de arquivos anuais e metadados de estações.
+   - Remoção de outliers via **Z-Score** ($|Z| < 3$).
+   - Normalização Min-Max para criação de índices compostos.
+2. **Feature Engineering**: 
+   - Criação de variáveis de atraso (*Lags*) de 1 e 7 dias.
+   - Cálculo de média móvel semanal para suavização de ruído.
+3. **Análise Estatística**: 
+   - Decomposição Sazonal (Trend, Seasonal, Residue) via `statsmodels`. 
+   
+   - Teste de regressão linear para taxa de aquecimento (°C/ano).
+4. **Machine Learning**: 
+   - **K-Means Clustering**: Agrupamento vetorial (Temp vs Umidade). 
+   
+   - **Random Forest Regressor**: Modelo de predição de curto prazo com análise de importância de atributos (*Feature Importance*).
 
 ---
 
-## 🗺️ Visual Insights
+## 🔥 Principais Insights
 
-### Temperature Trend with Regression
-(Insert image here)
-
-### Choropleth Map – Average Temperature by State
-(Insert image here)
-
-### Animated Map – Climate Evolution Over Time
-(Insert image here)
+| Insight | Descrição Técnica |
+| :--- | :--- |
+| **Tendência de Aquecimento** | Inclinação positiva estatisticamente relevante na temperatura média anual ($R^2$ calculado). |
+| **Independência do Vento** | A correlação de Pearson confirmou que a velocidade do vento atua de forma independente da temperatura na escala macro. |
+| **Clusterização** | O modelo K-Means identificou 4 perfis climáticos distintos no território nacional. |
+| **Memória Temporal** | Lags de $T-1$ e $T-7$ foram os preditores mais influentes na predição de temperatura. |
 
 ---
 
-## 📈 Technologies Used
+## 🗺️ Insights Visuais
 
-- Python
-- Pandas
-- NumPy
-- Plotly
-- SciPy
-- KaggleHub
+### Distribuição Térmica com Jitter (Boxplot)
+Visualização da densidade e quartis por estado, evidenciando a variância regional.
+
+### Mapa Coroplético – Índice Climático por Estado
+Distribuição espacial utilizando GeoJSON para mapeamento de siglas brasileiras (IBGE).
+
+### Decomposição de Série Temporal
+Isolamento da tendência real de aquecimento após remoção da sazonalidade cíclica.
 
 ---
 
-## ⚙️ How to Run
+## 📈 Tecnologias Utilizadas
 
-```bash
-git clone https://github.com/your-username/climate-analysis-brazil.git
-cd climate-analysis-brazil
-pip install -r requirements.txt
-jupyter notebook
+- **Linguagem**: Python 3.10+
+- **Data Prep**: `Pandas`, `NumPy`
+- **ML/Stats**: `Scikit-Learn`, `SciPy`, `StatsModels`
+- **Visualização**: `Plotly`, `Seaborn`, `Matplotlib`
+- **Data Sourcing**: `KaggleHub`
+
+---
+
+## ⚙️ Como Executar
+
+1. **Clone o repositório**:
+   ```bash
+   git clone https://github.com/seu-usuario/analise-climatica-brazil.git
